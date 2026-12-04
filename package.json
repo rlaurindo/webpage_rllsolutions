@@ -1,0 +1,1 @@
+{"name":"rll-solutions","private":true,"type":"module","scripts":{"build":"node src/build.mjs","test":"node --test","dev":"node --env-file-if-exists=.env src/server.mjs"}}
