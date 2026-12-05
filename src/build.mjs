@@ -105,15 +105,15 @@ for (const [i, locale] of locales.entries()) {
       </div>${contact}`);
   });
   const projectLead = t('Sistemas de gestão, aplicações e painéis apresentados através das suas interfaces.','Management systems, applications and dashboards shown through their interfaces.');
-  define('projects',nav.projects,projectLead,intro(nav.projects,projectLead)+showcase([0,1,2,3],true));
+  define('projects',nav.projects,projectLead,intro(nav.projects,projectLead)+showcase(projects.map((_,n)=>n),true));
   projects.forEach(([,name,assets],n) => {
     const [category,summary,challenge,solution] = projects[n][3+i];
     define('p'+n,name,summary,`<p class="meta">${category}</p>${intro(name,summary)}
       <figure>${picture(assets[0],name+' · '+summary,true)}<figcaption>${summary}</figcaption></figure>
-      <div class="columns">${section(t('Contexto e desafio','Context and challenge'),'<p>'+challenge+'</p>')}
-      ${section(t('Solução e funcionalidades','Solution and features'),'<p>'+solution+'</p>')}</div>
+      ${challenge && solution ? `<div class="columns">${section(t('Contexto e desafio','Context and challenge'),'<p>'+challenge+'</p>')}
+      ${section(t('Solução e funcionalidades','Solution and features'),'<p>'+solution+'</p>')}</div>` : ''}
       ${assets.slice(1).map(asset => `<figure>${picture(asset,name+' · '+t('Vista complementar','Additional application view'))}</figure>`).join('')}
-      ${section(t('Serviço relacionado','Related service'),link(n===3?'s4':'s1',services[n===3?4:1][i][1]))}${contact}`);
+      ${section(t('Serviço relacionado','Related service'),link(n===3?'s4':n>=5?'s0':'s1',services[n===3?4:n>=5?0:1][i][1]))}${contact}`);
   });
   const profile = about[i];
   const paragraphs = items => items.map(item => `<p>${escape(item)}</p>`).join('');

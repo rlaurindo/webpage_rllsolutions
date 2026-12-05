@@ -19,7 +19,7 @@ test('the homepage renders a link for every service in each language',async () =
 test('all generated pages resolve local links and supply language alternates',async () => {
   const files = await readdir('dist',{recursive:true});
   const pages = files.filter(path => /^[pe][tn][\\/].*index\.html$/.test(path));
-  assert.equal(pages.length,34);
+  assert.equal(pages.length,42);
   for (const page of pages) {
     const html = await readFile('dist/'+page,'utf8');
     assert.match(html, /hreflang="pt-PT"/);
